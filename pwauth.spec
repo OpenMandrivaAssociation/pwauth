@@ -4,7 +4,7 @@ Version:	2.3.9
 Release:	14
 License:	BSD
 Group:		System/Servers
-Url:		https://code.google.com/p/pwauth/
+Url:		https://github.com/phokz/pwauth/tree/master/pwauth
 Source0:	http://pwauth.googlecode.com/files/%{name}-%{version}.tar.gz
 Source1:	pwauth.pam
 Patch0:		pwauth-typo_fix.diff
