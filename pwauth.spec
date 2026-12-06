@@ -32,11 +32,11 @@ password database.
 %prep
 
 %setup -q
-%patch0 -p0
-%patch1 -p0
-%patch2 -p0
-%patch3 -p0
-%patch4 -p0
+%patch 0 -p0
+%patch 1 -p0
+%patch 2 -p0
+%patch 3 -p0
+%patch 4 -p0
 
 cp %{SOURCE1} pwauth.pam
 
