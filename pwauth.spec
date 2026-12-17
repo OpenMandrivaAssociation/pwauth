@@ -1,17 +1,16 @@
 Summary:	A Unix Web Authenticator
 Name:		pwauth
-Version:	2.3.9
-Release:	14
+Version:	2.3.11
+Release:	1
 License:	BSD
 Group:		System/Servers
 Url:		https://github.com/phokz/pwauth/tree/master/pwauth
-Source0:	http://pwauth.googlecode.com/files/%{name}-%{version}.tar.gz
+Source0:	https://deb.debian.org/debian/pool/main/p/pwauth/pwauth_%{version}.orig.tar.gz#/pwauth-%{version}.tar.gz
 Source1:	pwauth.pam
 Patch0:		pwauth-typo_fix.diff
 Patch1:		pwauth-config.diff
-Patch2:		pwauth-2.3.2-pam.diff
-Patch3:		pwauth-2.3.2-server.diff
-Patch4:		pwauth-ldflags_fix.diff
+Patch2:		pwauth-2.3.2-server.diff
+Patch3:		pwauth-ldflags_fix.diff
 BuildRequires:	make
 BuildRequires:	pam-devel
 
@@ -36,7 +35,6 @@ password database.
 %patch 1 -p0
 %patch 2 -p0
 %patch 3 -p0
-%patch 4 -p0
 
 cp %{SOURCE1} pwauth.pam
 
