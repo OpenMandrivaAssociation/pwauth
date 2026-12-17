@@ -1,0 +1,34 @@
+--- pwauth.h
++++ pwauth.h
+@@ -46,6 +46,9 @@
+ /* Configuration is meant to be done in config.h */
+ #include "config.h"
+ 
++int check_auth(char *login, char *passwd);
++int check_nologin(void);
++
+ /* Status codes returned from pwauth - note normally we return STATUS_UNKNOWN
+  * if the login name does not exist and STATUS_INVALID if the login exists
+  * but the password is incorrect.  However, in some configurations it is not
+--- main.c
++++ main.c
+@@ -44,7 +44,7 @@
+ #endif
+ 
+ 
+-main(int argc, char **argv)
++int main(int argc, char **argv)
+ {
+ #ifdef ENV_METHOD
+     char *login, *passwd;
+--- nologin.c
++++ nologin.c
+@@ -38,7 +38,7 @@
+  * uid is below MIN_NOLOGIN_UID.
+  */
+ 
+-check_nologin()
++int check_nologin(void)
+ {
+     /* Return true if the file does not exist (the access() function returns
+      * true if the file doesn't exist - pretty dumb, eh?) */

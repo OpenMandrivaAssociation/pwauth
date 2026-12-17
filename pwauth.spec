@@ -11,6 +11,7 @@ Patch0:		pwauth-typo_fix.diff
 Patch1:		pwauth-config.diff
 Patch2:		pwauth-2.3.2-server.diff
 Patch3:		pwauth-ldflags_fix.diff
+Patch4:		pwauth-c23.diff
 BuildRequires:	make
 BuildRequires:	pam-devel
 
@@ -35,13 +36,12 @@ password database.
 %patch 1 -p0
 %patch 2 -p0
 %patch 3 -p0
+%patch 4 -p0
 
 cp %{SOURCE1} pwauth.pam
 
 %build
-%serverbuild
-
-%make CFLAGS="$CFLAGS" LDFLAGS="%{ldflags}" LIB="-lpam -ldl"
+%make_build CC="%{__cc}" CFLAGS="%{optflags}" LDFLAGS="%{ldflags}" LIB="-lpam -ldl"
 
 %install
 install -d %{buildroot}%{_sysconfdir}/pam.d
